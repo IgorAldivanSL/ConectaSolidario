@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- HEADER -->
+        <include layout="@layout/header"/>
+
+        <!-- TÍTULO -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ConectaSolidário"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:textColor="#000"/>
+
+        <!-- DESCRIÇÃO -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Unimos doadores e voluntários a projetos que geram impacto real na comunidade."
+            android:layout_marginTop="8dp"
+            android:textSize="14sp"/>
+
+        <!-- BOTÃO PRINCIPAL -->
+        <Button
+            android:id="@+id/btnSaibaMais"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Saiba mais"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#FFF"/>
+
+        <!-- BOTÃO ONGS -->
+        <Button
+            android:id="@+id/btnOngs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ver ONGs"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
