@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand_green">#1B8E4F</color>
-    <color name="button_green">#23A455</color>
-    <color name="background_gray">#000222</color>
-    <color name="input_gray">#E9E9E9</color>
+    <color name="brand_green_dark">#056B23</color>
+    <color name="brand_green_light">#4CAF50</color>
+    <color name="bg_green_light">#F2F9ED</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="input_bg">#F7FAF4</color>
+    <color name="input_stroke">#D0D9CC</color>
+    <color name="text_dark">#1D1D1B</color>
+    <color name="text_gray">#595959</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="brand_green_pressed">#044F1A</color>
+    <color name="ripple_green">#1A056B23</color>
 </resources>

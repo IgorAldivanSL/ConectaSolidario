@@ -2,23 +2,24 @@ package com.igor.conectasolidario
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.igor.conectasolidario.api.ApiService
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import com.igor.conectasolidario.viewmodel.AuthViewModel
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var emailEditText: EditText
     private lateinit var passwordEditText: EditText
     private lateinit var loginButton: Button
+    
+    // We instantiate the ViewModel via by viewModels() delegation
+    private val authViewModel: AuthViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,80 +29,75 @@ class LoginActivity : AppCompatActivity() {
         passwordEditText = findViewById(R.id.passwordEditText)
         loginButton = findViewById(R.id.loginButton)
 
-
+        setupObservers()
 
         loginButton.setOnClickListener {
             val email = emailEditText.text.toString().trim()
             val senha = passwordEditText.text.toString().trim()
 
-            if (email.isNotEmpty() && senha.isNotEmpty()) {
-                fazerLogin(email, senha)
-            } else {
-                Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show()
+            // Validação de email
+            val emailError = com.igor.conectasolidario.util.ValidationUtils.getEmailError(email)
+            if (emailError != null) {
+                emailEditText.error = emailError
+                emailEditText.requestFocus()
+                return@setOnClickListener
             }
+
+            // Validação de senha
+            if (senha.isEmpty()) {
+                passwordEditText.error = "A senha é obrigatória."
+                passwordEditText.requestFocus()
+                return@setOnClickListener
+            }
+
+            authViewModel.login(email, senha, isAdmin = false)
         }
-
-        val txtAdmin = findViewById<TextView>(R.id.txtAdmin)
-
-        txtAdmin.setOnClickListener {
-            val intent = Intent(this, LoginAdminActivity::class.java)
+        
+        val tvCreateAccount = findViewById<TextView>(R.id.tvCreateAccount)
+        tvCreateAccount?.setOnClickListener {
+            val intent = Intent(this, CadastroActivity::class.java)
             startActivity(intent)
         }
 
-
+        val tvAdminLogin = findViewById<TextView>(R.id.tvAdminLogin)
+        tvAdminLogin?.setOnClickListener {
+            val intent = Intent(this, LoginAdminActivity::class.java)
+            startActivity(intent)
+        }
     }
 
-    private fun fazerLogin(email: String, senha: String) {
+    private fun setupObservers() {
+        authViewModel.isLoading.observe(this) { isLoading ->
+            loginButton.isEnabled = !isLoading
+            loginButton.text = if (isLoading) "Entrando..." else "Entrar"
+        }
 
-        val retrofit = Retrofit.Builder()
-            .baseUrl("http://10.0.2.2/conecta/") // ⚠️ AJUSTE AQUI
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-
-        val api = retrofit.create(ApiService::class.java)
-
-        api.login(email, senha).enqueue(object : Callback<LoginResponse> {
-
-            override fun onResponse(
-                call: Call<LoginResponse>,
-                response: Response<LoginResponse>
-            ) {
-
-                if (response.isSuccessful) {
-
-                    val usuario = response.body()
-
-                    if (usuario != null) {
-
-                        Toast.makeText(
-                            this@LoginActivity,
-                            "Bem-vindo, ${usuario.usuarioNome}",
-                            Toast.LENGTH_SHORT
-                        ).show()
-
-                        val intent = Intent(this@LoginActivity, HomeActivity::class.java)
-                        intent.putExtra("nome", usuario.usuarioNome)
-                        intent.putExtra("email", usuario.usuarioEmail)
-
-                        startActivity(intent)
-                        finish()
-
-                    } else {
-                        Toast.makeText(this@LoginActivity, "Usuário inválido", Toast.LENGTH_SHORT).show()
+        authViewModel.loginResult.observe(this) { result ->
+            result.onSuccess { usuario ->
+                if (usuario != null) {
+                    val sharedPref = getSharedPreferences("app_prefs", android.content.Context.MODE_PRIVATE)
+                    with (sharedPref.edit()) {
+                        putInt("usuarioId", usuario.usuarioId)
+                        putString("usuarioTipo", usuario.usuarioTipo ?: "comum")
+                        apply()
                     }
 
-                } else {
-                    Toast.makeText(this@LoginActivity, "Erro: ${response.code()}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Bem-vindo, ${usuario.usuarioNome}", Toast.LENGTH_SHORT).show()
+                    
+                    val intent = when(usuario.usuarioTipo) {
+                        "admin" -> Intent(this, AdminDashboardActivity::class.java)
+                        "ong" -> Intent(this, OngDashboardActivity::class.java)
+                        else -> Intent(this, HomeActivity::class.java).apply {
+                            putExtra("nome", usuario.usuarioNome)
+                            putExtra("email", usuario.usuarioEmail)
+                        }
+                    }
+                    startActivity(intent)
+                    finish()
                 }
+            }.onFailure { error ->
+                Toast.makeText(this, error.message, Toast.LENGTH_SHORT).show()
             }
-
-            override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                Toast.makeText(
-                    this@LoginActivity,
-                    "Erro de conexão: ${t.message}",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        })
+        }
     }
 }

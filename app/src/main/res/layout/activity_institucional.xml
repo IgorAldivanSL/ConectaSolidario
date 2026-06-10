@@ -1,54 +1,348 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="#F7FBF7">
 
-    <LinearLayout
-        android:orientation="vertical"
-        android:padding="16dp"
+    <!-- HEADER -->
+    <include
+        android:id="@+id/header"
+        layout="@layout/header"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav">
 
-        <!-- HEADER -->
-        <include layout="@layout/header"/>
-
-        <!-- TÍTULO -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ConectaSolidário"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginTop="20dp"
-            android:textColor="#000"/>
-
-        <!-- DESCRIÇÃO -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Unimos doadores e voluntários a projetos que geram impacto real na comunidade."
-            android:layout_marginTop="8dp"
-            android:textSize="14sp"/>
-
-        <!-- BOTÃO PRINCIPAL -->
-        <Button
-            android:id="@+id/btnSaibaMais"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Saiba mais"
-            android:layout_marginTop="20dp"
-            android:backgroundTint="#2E7D32"
-            android:textColor="#FFF"/>
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <!-- BOTÃO ONGS -->
-        <Button
-            android:id="@+id/btnOngs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Ver ONGs"
-            android:layout_marginTop="10dp"/>
+            <!-- Imagem de Capa -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="0dp"
+                app:cardElevation="2dp"
+                android:layout_marginBottom="16dp">
 
-    </LinearLayout>
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
 
-</ScrollView>
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/img_logoverde"
+                        android:background="@color/white"
+                        android:scaleType="centerInside" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#40000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentStart="true"
+                        android:layout_margin="16dp"
+                        android:text="Sobre o Projeto"
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card Objetivos -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#E0E0E0"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎯 Objetivos do Projeto"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="O ConectaSolidário nasceu com a missão de encurtar a distância entre a generosidade e a necessidade. Através de uma plataforma intuitiva e eficiente, conectamos doadores e voluntários a ONGs que transformam realidades diariamente.\n\nNossos objetivos principais são:\n\n• Facilitar o processo de doação, tornando-o transparente e acessível a todos;\n• Conectar voluntários às causas que mais precisam de apoio;\n• Dar visibilidade às ONGs e suas necessidades reais;\n• Promover a cultura de solidariedade através da tecnologia;\n• Oferecer dashboards de gestão para ONGs acompanharem seu impacto;\n• Garantir a segurança e a confiabilidade de todas as transações."
+                        android:textColor="#424242"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Transparência"
+                            android:textSize="12sp"
+                            android:textColor="#2E7D32"
+                            android:background="@drawable/bg_tag"
+                            android:backgroundTint="#E8F5E9"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Impacto Social"
+                            android:textSize="12sp"
+                            android:textColor="#2E7D32"
+                            android:background="@drawable/bg_tag"
+                            android:backgroundTint="#E8F5E9"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:layout_marginStart="8dp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Comunidade"
+                            android:textSize="12sp"
+                            android:textColor="#2E7D32"
+                            android:background="@drawable/bg_tag"
+                            android:backgroundTint="#E8F5E9"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card Funcionalidades -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#E0E0E0"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚙️ Funcionalidades Principais"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="O sistema oferece funcionalidades para três perfis:\n\n👤 Usuário Comum (Voluntário)\n• Visualizar e buscar ONGs por categoria\n• Acessar detalhes e necessidades de cada ONG\n• Realizar doações via PIX integrado\n• Consultar a página institucional\n\n🏢 Usuário ONG (Instituição)\n• Dashboard exclusivo com indicadores de desempenho\n• Gerenciamento completo de dados da ONG (CRUD)\n• Cadastro e gestão de necessidades\n• Acompanhamento de doações recebidas\n\n🔑 Admin Master\n• Painel administrativo com estatísticas globais\n• Gerenciamento de todas as ONGs do sistema\n• Controle total sobre necessidades cadastradas\n• Visão consolidada de doações e usuários"
+                        android:textColor="#424242"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card Tecnologias -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#E0E0E0"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🛠️ Tecnologias Utilizadas"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Frontend Mobile:\n• Android Nativo com Kotlin\n• Material Design 3 (Material Components)\n• Arquitetura MVVM (Model-View-ViewModel)\n• Glide para carregamento de imagens\n• Retrofit 2 para requisições HTTP\n• Gson para serialização JSON\n\nBackend:\n• PHP 8+ com API RESTful\n• PDO para acesso seguro ao banco\n• Endpoints protegidos contra SQL Injection\n\nBanco de Dados:\n• MySQL / MariaDB hospedado remotamente\n• Tabelas: USUARIO, ONG, NECESSIDADE, DOACAO"
+                        android:textColor="#424242"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card Arquitetura -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#005A17"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="0dp"
+                app:cardElevation="2dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🏗️ Arquitetura da Aplicação"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="O projeto utiliza o padrão MVVM (Model-View-ViewModel), garantindo separação clara de responsabilidades:\n\n📱 View (Activities/Layouts XML)\n   ↕ Observa LiveData e envia eventos\n🧠 ViewModel\n   ↕ Orquestra a lógica de apresentação\n📦 Repository\n   ↕ Abstrai as fontes de dados\n🌐 API (Retrofit) ↔ 💾 Banco de Dados\n\nEssa arquitetura facilita a manutenção, os testes e o crescimento sustentável do sistema."
+                        android:textColor="#E8F5E9"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card Fluxo -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#E0E0E0"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔄 Fluxo de Funcionamento"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="1️⃣ O usuário se cadastra escolhendo seu perfil (Voluntário ou Instituição).\n\n2️⃣ ONGs cadastram suas informações institucionais e necessidades na plataforma.\n\n3️⃣ Voluntários navegam pelas ONGs, filtram por categorias e visualizam as necessidades.\n\n4️⃣ Ao escolher apoiar, o voluntário é direcionado para a tela de doação via PIX.\n\n5️⃣ A doação é registrada no sistema, atualizando os indicadores do dashboard da ONG.\n\n6️⃣ O Admin Master monitora todo o ecossistema através do painel administrativo global."
+                        android:textColor="#424242"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card Segurança -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#E0E0E0"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔒 Segurança e Proteção de Dados"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="A segurança dos dados dos nossos usuários é prioridade:\n\n• Validação matemática de CPF e CNPJ nos formulários\n• Senhas com regras mínimas de segurança (letras + números)\n• Consultas ao banco via PDO com Prepared Statements (anti SQL Injection)\n• Isolamento de dados por perfil (ONG só vê seus próprios dados)\n• Controle de acesso baseado em perfis (RBAC — Role-Based Access Control)\n• Comunicação via HTTPS em produção\n• Dados sensíveis nunca trafegam em texto puro"
+                        android:textColor="#424242"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card Impacto -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#005A17"
+                app:cardCornerRadius="12dp"
+                app:strokeWidth="0dp"
+                app:cardElevation="2dp"
+                android:layout_marginBottom="32dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🌍 Benefícios e Impacto Social"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="O ConectaSolidário gera impacto real ao:\n\n✅ Democratizar o acesso à solidariedade, permitindo que qualquer pessoa contribua de onde estiver.\n\n✅ Dar voz e visibilidade a pequenas ONGs que muitas vezes não possuem recursos para divulgação.\n\n✅ Oferecer transparência e rastreabilidade nas doações, fortalecendo a confiança do doador.\n\n✅ Reduzir a burocracia no processo de doação com pagamentos ágeis via PIX.\n\n✅ Criar uma comunidade engajada de voluntários e instituições comprometidas com a transformação social.\n\nJuntos, podemos construir um mundo mais solidário. 💚"
+                        android:textColor="#E8F5E9"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- BOTTOM NAV -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:itemIconTint="@color/bottom_nav_color"
+        app:itemRippleColor="@color/ripple_green"
+        app:itemTextColor="@color/bottom_nav_color"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

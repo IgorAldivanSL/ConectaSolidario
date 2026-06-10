@@ -2,17 +2,16 @@ package com.igor.conectasolidario
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.*
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
-import com.igor.conectasolidario.api.ApiService
-import com.igor.conectasolidario.LoginResponse
+import com.igor.conectasolidario.viewmodel.AuthViewModel
 
 class LoginAdminActivity : AppCompatActivity() {
+
+    private val authViewModel: AuthViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,63 +21,44 @@ class LoginAdminActivity : AppCompatActivity() {
         val senha = findViewById<EditText>(R.id.senhaAdmin)
         val btnLogin = findViewById<Button>(R.id.btnLoginAdmin)
 
-        val retrofit = Retrofit.Builder()
-            .baseUrl("http://10.0.2.2/conecta/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-
-        val api = retrofit.create(ApiService::class.java)
+        setupObservers(btnLogin)
 
         btnLogin.setOnClickListener {
-
-            val emailTexto = email.text.toString()
-            val senhaTexto = senha.text.toString()
+            val emailTexto = email.text.toString().trim()
+            val senhaTexto = senha.text.toString().trim()
 
             if (emailTexto.isEmpty() || senhaTexto.isEmpty()) {
                 Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            api.loginAdmin(emailTexto, senhaTexto)
-                .enqueue(object : Callback<LoginResponse> {
+            authViewModel.login(emailTexto, senhaTexto, isAdmin = true)
+        }
+    }
 
-                    override fun onResponse(
-                        call: Call<LoginResponse>,
-                        response: Response<LoginResponse>
-                    ) {
+    private fun setupObservers(btnLogin: Button) {
+        authViewModel.isLoading.observe(this) { isLoading ->
+            btnLogin.isEnabled = !isLoading
+            btnLogin.text = if (isLoading) "Verificando..." else "Entrar como Admin →"
+        }
 
-                        val user = response.body()
-
-                        if (response.isSuccessful && user != null) {
-
-                            Toast.makeText(
-                                this@LoginAdminActivity,
-                                "Login Admin OK",
-                                Toast.LENGTH_SHORT
-                            ).show()
-
-                            startActivity(
-                                Intent(this@LoginAdminActivity, HomeActivity::class.java)
-                            )
-                            finish()
-
-                        } else {
-                            Toast.makeText(
-                                this@LoginAdminActivity,
-                                "Acesso negado",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
+        authViewModel.loginResult.observe(this) { result ->
+            result.onSuccess { user ->
+                if (user != null) {
+                    val sharedPref = getSharedPreferences("app_prefs", android.content.Context.MODE_PRIVATE)
+                    with (sharedPref.edit()) {
+                        putInt("usuarioId", user.usuarioId)
+                        putString("usuarioTipo", user.usuarioTipo ?: "admin")
+                        apply()
                     }
 
-                    override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                        Toast.makeText(
-                            this@LoginAdminActivity,
-                            "Erro: ${t.message}",
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-                })
+                    Toast.makeText(this, "Login Admin OK", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, AdminDashboardActivity::class.java))
+                    finish()
+                }
+            }.onFailure { error ->
+                Toast.makeText(this, error.message, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }

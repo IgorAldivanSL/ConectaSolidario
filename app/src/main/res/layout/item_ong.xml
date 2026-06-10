@@ -1,101 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:layout_margin="10dp"
-    android:background="@drawable/bg_card"
-    android:padding="12dp">
+    android:layout_marginBottom="16dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="0dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="@drawable/ripple_card"
+    android:stateListAnimator="@animator/card_elevation_anim">
 
-    <!-- IMAGEM + OVERLAY -->
-    <FrameLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="160dp">
+        android:layout_height="wrap_content"
+        android:paddingBottom="16dp">
 
         <ImageView
-            android:id="@+id/imgOng"
+            android:id="@+id/ivOngImage"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"/>
+            android:layout_height="140dp"
+            android:background="@drawable/bg_image_placeholder"
+            android:scaleType="centerCrop"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- BADGE CATEGORIA -->
         <TextView
-            android:id="@+id/txtCategoria"
+            android:id="@+id/tvOngCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="EDUCATION"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="120dp"
+            android:background="@drawable/bg_tag"
+            android:text="CATEGORIA"
+            android:textColor="@color/white"
             android:textSize="10sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/bg_badge"
-            android:padding="6dp"
-            android:layout_gravity="bottom|start"
-            android:layout_margin="8dp"/>
+            android:textAllCaps="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- ÍCONE FAVORITO -->
-        <ImageView
-            android:id="@+id/imgFavorito"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:src="@drawable/ic_heart"
-            app:tint="#FFFFFF"
-            android:background="@drawable/bg_circle_white"
-            android:padding="5dp"
-            android:layout_gravity="top|end"
-            android:layout_margin="8dp"/>
-
-    </FrameLayout>
-
-    <!-- NOME -->
-    <TextView
-        android:id="@+id/txtNome"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Instituto Aprender"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginTop="8dp"/>
-
-    <!-- DESCRIÇÃO -->
-    <TextView
-        android:id="@+id/txtDescricao"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Providing quality education..."
-        android:textSize="13sp"
-        android:textColor="#666"
-        android:layout_marginTop="4dp"/>
-
-    <!-- LINHA INFERIOR -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="10dp"
-        android:gravity="center_vertical">
-
-        <!-- LOCALIZAÇÃO -->
         <TextView
-            android:id="@+id/txtLocalizacao"
+            android:id="@+id/tvOngName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="📍 São Paulo, BR"
-            android:textSize="12sp"
-            android:textColor="#2E7D32"/>
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:text="Nome da ONG"
+            android:textColor="@color/text_dark"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOngCategory" />
 
-        <!-- BOTÃO -->
+        <TextView
+            android:id="@+id/tvOngDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:text="Descrição resumida da ONG"
+            android:textColor="@color/text_gray"
+            android:textSize="14sp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOngName" />
+
+        <ImageView
+            android:id="@+id/ivLocation"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/ic_location"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOngDescription" />
+
+        <TextView
+            android:id="@+id/tvOngLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="Brasil"
+            android:textColor="@color/text_gray"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@id/ivLocation"
+            app:layout_constraintStart_toEndOf="@id/ivLocation"
+            app:layout_constraintTop_toTopOf="@id/ivLocation" />
+
         <Button
-            android:id="@+id/btnApoiar"
+            android:id="@+id/btnSupport"
             android:layout_width="wrap_content"
             android:layout_height="36dp"
-            android:text="Support Now"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_ripple"
+            android:text="Apoiar agora"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
             android:textSize="12sp"
-            android:backgroundTint="#2E7D32"
-            android:textColor="#FFFFFF"/>
+            android:textStyle="bold"
+            android:paddingHorizontal="16dp"
+            app:backgroundTint="@null"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOngLocation"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

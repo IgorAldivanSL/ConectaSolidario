@@ -3,18 +3,22 @@
 
     <item
         android:id="@+id/nav_home"
+        android:icon="@drawable/ic_dashboard"
         android:title="Home"/>
 
     <item
         android:id="@+id/nav_ongs"
+        android:icon="@drawable/ic_building"
         android:title="ONGs"/>
 
     <item
         android:id="@+id/nav_sobre"
+        android:icon="@drawable/ic_info"
         android:title="Sobre"/>
 
     <item
         android:id="@+id/nav_logout"
+        android:icon="@drawable/ic_back"
         android:title="Sair"/>
 
 </menu>
